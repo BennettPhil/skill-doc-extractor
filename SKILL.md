@@ -1,34 +1,39 @@
 ---
 name: doc-extractor
-description: A code documentation extractor that parses source files and generates structured API documentation from comments, type annotations, and function signatures.
+description: A tool that extracts structured API documentation from Python and JavaScript source files.
 version: 0.1.0
 license: Apache-2.0
 ---
 
-# doc-extractor
+# Code Documentation Extractor
 
-Parses Python, JavaScript, and TypeScript source files to extract structured API documentation from comments, type annotations, and function signatures.
+## Purpose
+This skill parses source files (Python and JavaScript) to extract function signatures and their associated documentation (docstrings or JSDoc). it generates a structured Markdown report, making it easier to review and share API definitions.
 
-## Features
-
-- **Python**: Uses the `ast` module for accurate extraction of functions, classes, methods, parameters with type annotations, return types, and docstrings.
-- **JavaScript/TypeScript**: Uses regex patterns to extract JSDoc comments, function signatures, arrow functions, class methods, and TypeScript type annotations.
-- **Output formats**: Markdown (default) or JSON.
-- **Privacy control**: Skips private/internal items (prefixed with `_`) unless `--include-private` is specified.
-- **Flexible input**: Accepts individual file paths or directories (recursively scans for supported files).
-
-## Usage
+## Quick Start
 
 ```bash
-# Single file
-./scripts/run.sh path/to/file.py
-
-# Directory
-./scripts/run.sh src/
-
-# JSON output
-./scripts/run.sh --format=json path/to/file.py
-
-# Include private items
-./scripts/run.sh --include-private path/to/file.py
+$ ./scripts/run.py my_script.py
+# API Documentation for my_script.py
+...
 ```
+
+## Usage Examples
+
+### Example: Extract from Python
+
+```bash
+$ ./scripts/run.py main.py
+```
+
+### Example: Extract from JavaScript
+
+```bash
+$ ./scripts/run.py index.js
+```
+
+## Options Reference
+- `file`: Path to the source file (positional argument).
+
+## Validation
+This skill's correctness is validated by `scripts/test.sh`, which verifies extraction accuracy for both Python docstrings and JSDoc comments.
